@@ -249,21 +249,127 @@
 
     /* ─── WAYFINDING ─────────────────────────────────────────────── */
     .wayfinding {
-      padding: 0 64px 24px;
+      padding: 0 48px 20px;
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
     }
 
-    .wayfinding-title {
+    .way-here {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,75,141,0.45);
+      border: 1px solid rgba(0,75,141,0.8);
+      border-radius: 16px;
+      padding: 0 28px;
+      min-width: 220px;
+      flex-shrink: 0;
+      gap: 4px;
+    }
+
+    .way-here-label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .way-here-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .way-here-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .way-stair {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      gap: 2px;
+    }
+
+    .way-stair-arrow {
+      font-size: 36px;
+      line-height: 1;
+      color: var(--brand-accent);
+    }
+
+    .way-stair-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .way-rooms {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .way-room {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .way-room::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--brand-primary);
+      border-radius: 0 0 16px 16px;
+    }
+
+    .way-room-info { flex: 1; }
+
+    .way-room-direction {
       font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 10px;
+      color: var(--brand-accent);
+      margin-bottom: 3px;
     }
 
-    .way-svg {
-      width: 100%;
-      height: 148px;
-      display: block;
+    .way-room-name {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+      color: white;
+    }
+
+    .way-room-floor {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      margin-top: 3px;
+    }
+
+    .way-room-arrow {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1;
+      color: white;
+      opacity: 0.9;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -293,76 +399,51 @@
 
   <!-- ── WEGELEITUNG ───────────────────────────────────────────── -->
   <div class="wayfinding">
-    <div class="wayfinding-title">Wegeleitung · Treppe nehmen (1. OG → 2. OG)</div>
-    <svg class="way-svg" viewBox="0 0 1792 148" xmlns="http://www.w3.org/2000/svg">
 
-      <!-- ── "Sie sind hier"-Box (Empfang) ── -->
-      <rect x="696" y="0" width="400" height="54" rx="12"
-            fill="rgba(0,75,141,0.55)" stroke="rgba(0,75,141,0.9)" stroke-width="1.5"/>
-      <text x="896" y="23" text-anchor="middle"
-            fill="white" font-size="13" font-family="Segoe UI,sans-serif"
-            font-weight="600" letter-spacing="1.5">SIE BEFINDEN SICH HIER</text>
-      <text x="896" y="42" text-anchor="middle"
-            fill="rgba(255,255,255,0.55)" font-size="12" font-family="Segoe UI,sans-serif">
-        Empfang · 1. Obergeschoss
-      </text>
+    <!-- Sie sind hier -->
+    <div class="way-here">
+      <div class="way-here-label">Sie befinden sich hier</div>
+      <div class="way-here-name">Empfang</div>
+      <div class="way-here-sub">1. Obergeschoss</div>
+    </div>
 
-      <!-- Treppe-Linie nach oben -->
-      <line x1="896" y1="54" x2="896" y2="78"
-            stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-dasharray="5,4"/>
-      <text x="912" y="74" fill="rgba(255,255,255,0.38)"
-            font-size="11" font-family="Segoe UI,sans-serif">Treppe hoch</text>
+    <!-- Treppenpfeil -->
+    <div class="way-stair">
+      <div class="way-stair-arrow">↑</div>
+      <div class="way-stair-label">Treppen&shy;haus<br>→ 2. OG</div>
+    </div>
 
-      <!-- Verzweigungspunkt -->
-      <circle cx="896" cy="84" r="5" fill="rgba(255,255,255,0.45)"/>
+    <!-- 3 Richtungskarten -->
+    <div class="way-rooms">
 
-      <!-- ── LINKS: Hörsaal 1 ── -->
-      <!-- horizontale Linie links -->
-      <line x1="891" y1="84" x2="296" y2="84"
-            stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="5,4"/>
-      <!-- vertikale Linie runter -->
-      <line x1="296" y1="84" x2="296" y2="106"
-            stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="5,4"/>
-      <!-- Pfeilspitze -->
-      <polygon points="284,106 296,122 308,106" fill="rgba(255,255,255,0.35)"/>
-      <!-- Beschriftung -->
-      <rect x="120" y="122" width="352" height="26" rx="8"
-            fill="rgba(0,75,141,0.42)" stroke="rgba(0,75,141,0.75)" stroke-width="1"/>
-      <text x="296" y="140" text-anchor="middle"
-            fill="white" font-size="15" font-family="Segoe UI,sans-serif" font-weight="700">
-        ← links   ·   Hörsaal 1
-      </text>
+      <div class="way-room">
+        <div class="way-room-info">
+          <div class="way-room-direction">Oben links</div>
+          <div class="way-room-name">Hörsaal 1</div>
+          <div class="way-room-floor">2. Obergeschoss</div>
+        </div>
+        <div class="way-room-arrow">←</div>
+      </div>
 
-      <!-- ── MITTE: Hörsaal 2 ── -->
-      <!-- kurze Linie gerade runter -->
-      <line x1="896" y1="89" x2="896" y2="106"
-            stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="5,4"/>
-      <polygon points="884,106 896,122 908,106" fill="rgba(255,255,255,0.35)"/>
-      <!-- Beschriftung -->
-      <rect x="720" y="122" width="352" height="26" rx="8"
-            fill="rgba(0,75,141,0.42)" stroke="rgba(0,75,141,0.75)" stroke-width="1"/>
-      <text x="896" y="140" text-anchor="middle"
-            fill="white" font-size="15" font-family="Segoe UI,sans-serif" font-weight="700">
-        ↑ geradeaus   ·   Hörsaal 2
-      </text>
+      <div class="way-room">
+        <div class="way-room-info">
+          <div class="way-room-direction">Geradeaus</div>
+          <div class="way-room-name">Hörsaal 2</div>
+          <div class="way-room-floor">2. Obergeschoss</div>
+        </div>
+        <div class="way-room-arrow">↑</div>
+      </div>
 
-      <!-- ── RECHTS: Hörsaal 3 ── -->
-      <!-- horizontale Linie rechts -->
-      <line x1="901" y1="84" x2="1496" y2="84"
-            stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="5,4"/>
-      <!-- vertikale Linie runter -->
-      <line x1="1496" y1="84" x2="1496" y2="106"
-            stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="5,4"/>
-      <polygon points="1484,106 1496,122 1508,106" fill="rgba(255,255,255,0.35)"/>
-      <!-- Beschriftung -->
-      <rect x="1320" y="122" width="352" height="26" rx="8"
-            fill="rgba(0,75,141,0.42)" stroke="rgba(0,75,141,0.75)" stroke-width="1"/>
-      <text x="1496" y="140" text-anchor="middle"
-            fill="white" font-size="15" font-family="Segoe UI,sans-serif" font-weight="700">
-        rechts →   ·   Hörsaal 3
-      </text>
+      <div class="way-room">
+        <div class="way-room-info">
+          <div class="way-room-direction">Oben rechts</div>
+          <div class="way-room-name">Hörsaal 3</div>
+          <div class="way-room-floor">2. Obergeschoss</div>
+        </div>
+        <div class="way-room-arrow">→</div>
+      </div>
 
-    </svg>
+    </div>
   </div>
 
 </div><!-- end .layout -->
