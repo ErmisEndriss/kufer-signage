@@ -6,17 +6,17 @@
   <title>Steuer-Fachschule Dr. Endriss – Raumübersicht</title>
   <style>
     :root {
-      --brand-primary:   #004B8D;
-      --brand-accent:    #E8A020;
-      --bg:              #07111D;
-      --card-bg:         rgba(255,255,255,0.055);
-      --card-border:     rgba(255,255,255,0.10);
-      --text:            #FFFFFF;
-      --text-muted:      rgba(255,255,255,0.48);
-      --free:            #27AE60;
-      --busy:            #C0392B;
-      --soon:            #E8A020;
-      --font:            'Segoe UI', system-ui, sans-serif;
+      --brand-primary: #004B8D;
+      --brand-accent:  #E8A020;
+      --bg:            #07111D;
+      --card-bg:       rgba(255,255,255,0.055);
+      --card-border:   rgba(255,255,255,0.10);
+      --text:          #FFFFFF;
+      --text-muted:    rgba(255,255,255,0.48);
+      --free:          #27AE60;
+      --busy:          #C0392B;
+      --soon:          #E8A020;
+      --font:          'Segoe UI', system-ui, sans-serif;
     }
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     html, body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); font-family:var(--font); color:var(--text); }
@@ -27,8 +27,8 @@
         radial-gradient(ellipse 50% 50% at 95% 110%, rgba(0,75,141,0.22) 0%, transparent 55%);
     }
 
-    /* LAYOUT */
-    .layout { display:grid; grid-template-rows:108px 1fr 68px; height:1080px; }
+    /* LAYOUT: header / cards / corridor / bottom-bar */
+    .layout { display:grid; grid-template-rows:108px 1fr 160px 56px; height:1080px; }
 
     /* HEADER */
     header {
@@ -43,19 +43,21 @@
       box-shadow:0 4px 20px rgba(0,75,141,0.5);
     }
     .brand-text-main { font-size:19px; font-weight:700; }
-    .brand-text-sub { font-size:12px; color:var(--text-muted); letter-spacing:0.07em; text-transform:uppercase; margin-top:2px; }
-    .header-label { font-size:15px; font-weight:300; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-muted); }
-    .clock-block { text-align:right; }
-    .clock-time { font-size:38px; font-weight:200; letter-spacing:0.04em; font-variant-numeric:tabular-nums; line-height:1; }
-    .clock-date { font-size:13px; color:var(--text-muted); letter-spacing:0.06em; margin-top:4px; }
+    .brand-text-sub  { font-size:12px; color:var(--text-muted); letter-spacing:0.07em; text-transform:uppercase; margin-top:2px; }
+    .header-label    { font-size:15px; font-weight:300; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-muted); }
+    .clock-block     { text-align:right; }
+    .clock-time      { font-size:38px; font-weight:200; letter-spacing:0.04em; font-variant-numeric:tabular-nums; line-height:1; }
+    .clock-date      { font-size:13px; color:var(--text-muted); letter-spacing:0.06em; margin-top:4px; }
 
-    /* ROOMS */
-    .rooms { display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; padding:20px 64px 12px; }
+    /* ROOM CARDS */
+    .rooms {
+      display:grid; grid-template-columns:1fr 1fr 1fr;
+      gap:22px; padding:20px 64px 10px; align-content:start;
+    }
     .card {
       background:var(--card-bg); border:1px solid var(--card-border);
-      border-radius:18px; padding:20px 26px 14px;
+      border-radius:18px; padding:22px 26px 20px;
       backdrop-filter:blur(14px); position:relative; overflow:hidden;
-      display:flex; flex-direction:column; gap:0;
     }
     .card::before {
       content:''; position:absolute; top:0; left:0; right:0; height:4px;
@@ -64,50 +66,51 @@
     .card.busy { --status-color:var(--busy); }
     .card.free { --status-color:var(--free); }
     .card.soon { --status-color:var(--soon); }
-    .card-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:14px; }
-    .room-name { font-size:26px; font-weight:700; line-height:1; }
-    .room-floor { font-size:11px; color:var(--text-muted); letter-spacing:0.06em; margin-top:4px; }
+
+    .card-top   { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:16px; }
+    .room-name  { font-size:28px; font-weight:700; line-height:1; }
+    .room-floor { font-size:11px; color:var(--text-muted); letter-spacing:0.06em; margin-top:5px; }
+
     .badge {
-      display:inline-flex; align-items:center; gap:7px; padding:6px 13px;
+      display:inline-flex; align-items:center; gap:7px; padding:6px 14px;
       border-radius:99px; font-size:12px; font-weight:600; flex-shrink:0;
     }
     .badge.busy { background:rgba(192,57,43,0.18); color:#FF6B6B; border:1px solid rgba(192,57,43,0.35); }
     .badge.free { background:rgba(39,174,96,0.18);  color:#5DD68A; border:1px solid rgba(39,174,96,0.35); }
     .badge.soon { background:rgba(232,160,32,0.18); color:#F0B840; border:1px solid rgba(232,160,32,0.35); }
-    .badge-dot { width:7px; height:7px; border-radius:50%; background:currentColor; }
+    .badge-dot  { width:7px; height:7px; border-radius:50%; background:currentColor; }
     .badge.busy .badge-dot { animation:blink 1.4s ease-in-out infinite; }
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
-    .slot { flex:1; }
-    .slot-label { font-size:10px; text-transform:uppercase; letter-spacing:0.11em; color:var(--text-muted); margin-bottom:5px; }
-    .slot-title { font-size:14px; font-weight:600; line-height:1.3; margin-bottom:4px; }
-    .slot-time { font-size:13px; color:var(--brand-accent); font-weight:500; }
-    .slot-empty { font-size:13px; color:var(--text-muted); font-style:italic; }
-    .divider { height:1px; background:rgba(255,255,255,0.07); margin:10px 0; }
 
-    /* ROUTE SVG in card */
-    .route-wrap { margin-top:8px; }
-    .route-svg { width:100%; height:80px; display:block; }
+    .slot-label { font-size:10px; text-transform:uppercase; letter-spacing:0.11em; color:var(--text-muted); margin-bottom:6px; }
+    .slot-title { font-size:14px; font-weight:600; line-height:1.35; margin-bottom:4px; }
+    .slot-time  { font-size:13px; color:var(--brand-accent); font-weight:500; }
+    .slot-empty { font-size:13px; color:var(--text-muted); font-style:italic; }
+    .divider    { height:1px; background:rgba(255,255,255,0.07); margin:12px 0; }
+
+    /* CORRIDOR SCHEMATIC */
+    .corridor-wrap { overflow:hidden; }
+    .corridor-svg  { display:block; }
 
     /* BOTTOM BAR */
     .here-bar {
-      display:flex; align-items:center; justify-content:center;
-      gap:10px; padding:0 64px;
+      display:flex; align-items:center; justify-content:center; gap:10px;
       border-top:1px solid rgba(255,255,255,0.07);
     }
     .here-dot {
-      width:12px; height:12px; border-radius:50%;
-      background:var(--brand-accent);
-      box-shadow:0 0 12px rgba(232,160,32,0.6);
+      width:11px; height:11px; border-radius:50%; background:var(--brand-accent);
+      box-shadow:0 0 10px rgba(232,160,32,0.6);
       animation:pulse 2s ease-in-out infinite;
     }
     @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:0.6} }
-    .here-text { font-size:14px; color:rgba(255,255,255,0.5); letter-spacing:0.1em; text-transform:uppercase; }
+    .here-text { font-size:13px; color:rgba(255,255,255,0.45); letter-spacing:0.1em; text-transform:uppercase; }
     .here-text strong { color:var(--brand-accent); font-weight:700; }
   </style>
 </head>
 <body>
 <div class="layout">
 
+  <!-- HEADER -->
   <header>
     <div class="brand">
       <div class="brand-icon">E</div>
@@ -123,8 +126,82 @@
     </div>
   </header>
 
+  <!-- ROOM CARDS -->
   <div class="rooms" id="js-rooms"></div>
 
+  <!--
+    CORRIDOR SCHEMATIC — gemeinsame Wegeleitung für alle 3 Räume
+    ─────────────────────────────────────────────────────────────
+    Kartenbreite: (1920 - 128px padding - 44px gaps) / 3 = 582.67px
+    Kartenmitte:  HS1=355px  HS2=960px  HS3=1565px
+    Treppenhaus: x=1230 (zwischen HS2 und HS3, näher an beiden lt. Grundriss)
+
+    Korridor:  [HS1·355] ←←←←←← [HS2·960] ← [H·1230] → [HS3·1565]
+  -->
+  <div class="corridor-wrap">
+    <svg class="corridor-svg" width="1920" height="160" viewBox="0 0 1920 160" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- Korridor-Hintergrund -->
+      <rect x="64" y="55" width="1792" height="64" rx="8" fill="rgba(255,255,255,0.022)"/>
+
+      <!-- Korridor-Basislinie -->
+      <line x1="80" y1="87" x2="1840" y2="87"
+            stroke="rgba(255,255,255,0.10)" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- ── HS 1 · weit links (x=355) ── -->
+      <!-- Weg auf dem Korridor: Treppe→HS1, gestrichelt -->
+      <line x1="1230" y1="87" x2="355" y2="87"
+            stroke="#507adc" stroke-width="3.5" stroke-dasharray="16,9" opacity="0.5"/>
+      <!-- Senkrechte zum Raumeingang -->
+      <line x1="355" y1="87" x2="355" y2="34"
+            stroke="#507adc" stroke-width="3.5" stroke-linecap="round" opacity="0.9"/>
+      <!-- Pfeilspitze -->
+      <polygon points="355,14 343,37 367,37" fill="#507adc" opacity="0.95"/>
+      <!-- Richtungspfeil (mitte des langen Weges) -->
+      <text x="792" y="82" text-anchor="middle" font-size="22" fill="#507adc" opacity="0.45"
+            font-family="Segoe UI,sans-serif">← ← ←</text>
+      <!-- Beschriftung -->
+      <text x="355" y="150" text-anchor="middle" font-size="12" fill="#507adc" opacity="0.55"
+            font-family="Segoe UI,sans-serif" letter-spacing="0.04em">links · am Ende des Flurs</text>
+
+      <!-- ── HS 2 · kurz links (x=960) ── -->
+      <line x1="1230" y1="87" x2="960" y2="87"
+            stroke="#28b463" stroke-width="3.5" stroke-dasharray="16,9" opacity="0.5"/>
+      <line x1="960" y1="87" x2="960" y2="34"
+            stroke="#28b463" stroke-width="3.5" stroke-linecap="round" opacity="0.9"/>
+      <polygon points="960,14 948,37 972,37" fill="#28b463" opacity="0.95"/>
+      <text x="1095" y="82" text-anchor="middle" font-size="22" fill="#28b463" opacity="0.45"
+            font-family="Segoe UI,sans-serif">←</text>
+      <text x="960" y="150" text-anchor="middle" font-size="12" fill="#28b463" opacity="0.55"
+            font-family="Segoe UI,sans-serif" letter-spacing="0.04em">links</text>
+
+      <!-- ── HS 3 · rechts (x=1565) ── -->
+      <line x1="1230" y1="87" x2="1565" y2="87"
+            stroke="#e74c3c" stroke-width="3.5" stroke-dasharray="16,9" opacity="0.5"/>
+      <line x1="1565" y1="87" x2="1565" y2="34"
+            stroke="#e74c3c" stroke-width="3.5" stroke-linecap="round" opacity="0.9"/>
+      <polygon points="1565,14 1553,37 1577,37" fill="#e74c3c" opacity="0.95"/>
+      <text x="1398" y="82" text-anchor="middle" font-size="22" fill="#e74c3c" opacity="0.45"
+            font-family="Segoe UI,sans-serif">→</text>
+      <text x="1565" y="150" text-anchor="middle" font-size="12" fill="#e74c3c" opacity="0.55"
+            font-family="Segoe UI,sans-serif" letter-spacing="0.04em">rechts</text>
+
+      <!-- ── TREPPENHAUS (zuletzt = oben) ── -->
+      <!-- Halo -->
+      <circle cx="1230" cy="87" r="32" fill="rgba(232,160,32,0.10)"/>
+      <!-- Kreis -->
+      <circle cx="1230" cy="87" r="22" fill="#E8A020" opacity="0.93"/>
+      <!-- H -->
+      <text x="1230" y="93" text-anchor="middle" fill="#07111D"
+            font-size="17" font-weight="900" font-family="Segoe UI,sans-serif">H</text>
+      <!-- Beschriftung -->
+      <text x="1230" y="150" text-anchor="middle" font-size="12" fill="rgba(232,160,32,0.65)"
+            font-family="Segoe UI,sans-serif" letter-spacing="0.06em" font-weight="600">TREPPENHAUS</text>
+
+    </svg>
+  </div>
+
+  <!-- BOTTOM BAR -->
   <div class="here-bar">
     <div class="here-dot"></div>
     <div class="here-text">Sie befinden sich jetzt hier &nbsp;·&nbsp; <strong>Treppenhaus · 2. Obergeschoss</strong></div>
@@ -132,40 +209,23 @@
   </div>
 
 </div>
-
 <script>
 /* ═══ RAUMDATEN — wird durch Write-EmpfangHtml.ps1 generiert ═══ */
 const ROOMS = [
   {
-    id: "hs1", name: "Hörsaal 1", floor: "2. OG · links",
-    color: "#507adc",
-    /* Route: ↑ kurz · ←← lang · ← kurz · →→ lang · Eingang
-       SVG: Korridor unten, Raum oben. Treppenhaus rechts (x=460).
-       Punkte: Treppe(460,72) → hoch(460,55) → lang links(30,55) → kurz links(30,35) → lang rechts(320,35) → Eingang(320,8) */
-    routePts: "460,72 460,55 30,55 30,35 320,35 320,8",
-    stairX: 460, entranceX: 320,
-    current: { title:"Bilanzbuchhalter IHK – Abendlehrgang", time:"09:00 – 17:00 Uhr", busy:true },
-    next:    { title:"Steuerberater Lehrgang – Modul 3",     time:"Morgen, 09:00 – 17:00 Uhr" }
+    id:"hs1", name:"Hörsaal 1", floor:"2. OG · links",
+    current:{ title:"Bilanzbuchhalter IHK – Abendlehrgang", time:"09:00 – 17:00 Uhr", busy:true },
+    next:   { title:"Steuerberater Lehrgang – Modul 3",     time:"Morgen, 09:00 – 17:00 Uhr" }
   },
   {
-    id: "hs2", name: "Hörsaal 2", floor: "2. OG · geradeaus",
-    color: "#28b463",
-    /* Route: ↑ kurz · ← kurz · Eingang
-       Treppenhaus rechts (x=400). Eingang links (x=120). */
-    routePts: "400,72 400,50 120,50 120,8",
-    stairX: 400, entranceX: 120,
+    id:"hs2", name:"Hörsaal 2", floor:"2. OG · links",
     current: null,
-    next: { title:"IFRS-Grundlagen kompakt", time:"Heute, 14:00 – 18:00 Uhr" }
+    next:   { title:"IFRS-Grundlagen kompakt", time:"Heute, 14:00 – 18:00 Uhr" }
   },
   {
-    id: "hs3", name: "Hörsaal 3", floor: "2. OG · rechts",
-    color: "#e74c3c",
-    /* Route: ↑ kurz · → kurz · Eingang
-       Treppenhaus links (x=120). Eingang rechts (x=380). */
-    routePts: "120,72 120,50 380,50 380,8",
-    stairX: 120, entranceX: 380,
-    current: { title:"Lohn- und Gehaltsbuchhalter – Modul 2", time:"09:00 – 13:00 Uhr", busy:true },
-    next: { title:"Keine weiteren Termine heute", time:"" }
+    id:"hs3", name:"Hörsaal 3", floor:"2. OG · rechts",
+    current:{ title:"Lohn- und Gehaltsbuchhalter – Modul 2", time:"09:00 – 13:00 Uhr", busy:true },
+    next:   { title:"Keine weiteren Termine heute", time:"" }
   }
 ];
 
@@ -175,25 +235,6 @@ function status(r) {
   return "free";
 }
 const LABELS = { busy:"Belegt", free:"Frei", soon:"Bald belegt" };
-
-function routeSvg(r) {
-  const c = r.color;
-  const pts = r.routePts;
-  const sx = r.stairX, ex = r.entranceX;
-  // Arrowhead at entrance (top, pointing up)
-  const ah = `<polygon points="${ex},2 ${ex-8},16 ${ex+8},16" fill="${c}" opacity="0.95"/>`;
-  // Staircase marker
-  const sm = `<circle cx="${sx}" cy="72" r="9" fill="#E8A020" opacity="0.9"/>
-    <text x="${sx}" y="76" text-anchor="middle" fill="#07111D" font-size="10" font-weight="900" font-family="Segoe UI,sans-serif">H</text>`;
-  // Corridor hint line
-  const cl = `<line x1="0" y1="72" x2="500" y2="72" stroke="rgba(255,255,255,0.06)" stroke-width="6"/>`;
-  // Route line
-  const rl = `<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>`;
-
-  return `<svg class="route-svg" viewBox="0 0 500 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-    ${cl}${rl}${ah}${sm}
-  </svg>`;
-}
 
 function render() {
   document.getElementById("js-rooms").innerHTML = ROOMS.map(r => {
@@ -212,15 +253,13 @@ function render() {
          <div class="slot-empty">Keine weiteren Termine</div>`;
     return `
     <div class="card ${s}">
-      <div class="card-header">
+      <div class="card-top">
         <div><div class="room-name">${r.name}</div><div class="room-floor">${r.floor}</div></div>
         <div class="badge ${s}"><span class="badge-dot"></span>${LABELS[s]}</div>
       </div>
-      <div class="slot">${cur}</div>
+      <div>${cur}</div>
       <div class="divider"></div>
-      <div class="slot">${nxt}</div>
-      <div class="divider"></div>
-      <div class="route-wrap">${routeSvg(r)}</div>
+      <div>${nxt}</div>
     </div>`;
   }).join("");
 }
