@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920">
+  <title>Steuer-Fachschule Dr. Endriss – Raumübersicht</title>
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+       CD-VARIABLEN — nach Redesign nur diese Sektion tauschen
+       ═══════════════════════════════════════════════════════════════ */
+    :root {
+      --brand-primary:   #004B8D;
+      --brand-primary-2: #003872;
+      --brand-accent:    #E8A020;
+      --bg:              #07111D;
+      --card-bg:         rgba(255,255,255,0.055);
+      --card-border:     rgba(255,255,255,0.10);
+      --text:            #FFFFFF;
+      --text-muted:      rgba(255,255,255,0.48);
+      --free:            #27AE60;
+      --busy:            #C0392B;
+      --soon:            #E8A020;
+      --font:            'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: var(--font);
+      color: var(--text);
+    }
+
+    /* Hintergrund-Gradient */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 60% at 5% -10%,  rgba(0,75,141,0.40) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 50% at 95% 110%, rgba(0,75,141,0.22) 0%, transparent 55%);
+    }
+
+    /* ─── LAYOUT ────────────────────────────────────────────────── */
+    .layout {
+      display: grid;
+      grid-template-rows: 108px 1fr 188px;
+      height: 1080px;
+    }
+
+    /* ─── HEADER ────────────────────────────────────────────────── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 64px;
+      border-bottom: 1px solid rgba(255,255,255,0.09);
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-icon {
+      width: 54px; height: 54px;
+      background: var(--brand-primary);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900;
+      letter-spacing: -2px;
+      color: white;
+      flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(0,75,141,0.5);
+    }
+
+    .brand-text-main {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-text-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .header-label {
+      font-size: 15px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .clock-block { text-align: right; }
+
+    .clock-time {
+      font-size: 38px;
+      font-weight: 200;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .clock-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    /* ─── ROOMS ─────────────────────────────────────────────────── */
+    .rooms {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 22px;
+      padding: 28px 64px 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 26px 30px 22px;
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* farbiger Top-Streifen je Status */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--status-color);
+      border-radius: 18px 18px 0 0;
+    }
+
+    .card.busy { --status-color: var(--busy); }
+    .card.free { --status-color: var(--free); }
+    .card.soon { --status-color: var(--soon); }
+
+    /* leichter Schimmer in Statusfarbe */
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      border-radius: 18px;
+      background: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(var(--status-rgb),0.07) 0%, transparent 70%);
+    }
+    .card.busy { --status-rgb: 192,57,43; }
+    .card.free { --status-rgb: 39,174,96; }
+    .card.soon { --status-rgb: 232,160,32; }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .room-name {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .room-floor {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      margin-top: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .badge.busy { background: rgba(192,57,43,0.18); color: #FF6B6B; border: 1px solid rgba(192,57,43,0.35); }
+    .badge.free { background: rgba(39,174,96,0.18);  color: #5DD68A; border: 1px solid rgba(39,174,96,0.35); }
+    .badge.soon { background: rgba(232,160,32,0.18); color: #F0B840; border: 1px solid rgba(232,160,32,0.35); }
+
+    .badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .badge.busy .badge-dot { animation: blink 1.4s ease-in-out infinite; }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .slot { flex: 1; }
+
+    .slot-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .slot-title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 5px;
+    }
+
+    .slot-time {
+      font-size: 14px;
+      color: var(--brand-accent);
+      font-weight: 500;
+    }
+
+    .slot-empty {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,0.07);
+      margin: 16px 0;
+    }
+
+    /* ─── WAYFINDING ─────────────────────────────────────────────── */
+    .wayfinding {
+      padding: 0 64px 24px;
+    }
+
+    .wayfinding-title {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .way-svg {
+      width: 100%;
+      height: 148px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ── HEADER ───────────────────────────────────────────────── -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">E</div>
+      <div>
+        <div class="brand-text-main">Steuer-Fachschule Dr. Endriss</div>
+        <div class="brand-text-sub">Seminarräume · 2. Obergeschoss</div>
+      </div>
+    </div>
+    <div class="header-label">Herzlich willkommen</div>
+    <div class="clock-block">
+      <div class="clock-time" id="js-time">--:--</div>
+      <div class="clock-date" id="js-date">----------</div>
+    </div>
+  </header>
+
+  <!-- ── RÄUME ────────────────────────────────────────────────── -->
+  <div class="rooms" id="js-rooms">
+    <!-- wird per JS gerendert -->
+  </div>
+
+  <!-- ── WEGELEITUNG ───────────────────────────────────────────── -->
+  <div class="wayfinding">
+    <div class="wayfinding-title">Wegeleitung · Treppe nehmen (1. OG → 2. OG)</div>
+    <svg class="way-svg" viewBox="0 0 1792 148" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- ── "Sie sind hier"-Box (Empfang) ── -->
+      <rect x="696" y="0" width="400" height="54" rx="12"
+            fill="rgba(0,75,141,0.55)" stroke="rgba(0,75,141,0.9)" stroke-width="1.5"/>
+      <text x="896" y="23" text-anchor="middle"
+            fill="white" font-size="13" font-family="Segoe UI,sans-serif"
+            font-weight="600" letter-spacing="1.5">SIE BEFINDEN SICH HIER</text>
+      <text x="896" y="42" text-anchor="middle"
+            fill="rgba(255,255,255,0.55)" font-size="12" font-family="Segoe UI,sans-serif">
+        Empfang · 1. Obergeschoss
+      </text>
+
+      <!-- Treppe-Linie nach oben -->
+      <line x1="896" y1="54" x2="896" y2="78"
+            stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="912" y="74" fill="rgba(255,255,255,0.38)"
+            font-size="11" font-family="Segoe UI,sans-serif">Treppe hoch</text>
+
+      <!-- Verzweigungspunkt -->
+      <circle cx="896" cy="84" r="5" fill="rgba(255,255,255,0.45)"/>
+
+      <!-- ── LINKS: Hörsaal 1 ── -->
+      <!-- horizontale Linie links -->
+      <line x1="891" y1="84" x2="296" y2="84"
+            stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <!-- vertikale Linie runter -->
+      <line x1="296" y1="84" x2="296" y2="106"
+            stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <!-- Pfeilspitze -->
+      <polygon points="284,106 296,122 308,106" fill="rgba(255,255,255,0.35)"/>
+      <!-- Beschriftung -->
+      <rect x="120" y="122" width="352" height="26" rx="8"
+            fill="rgba(0,75,141,0.42)" stroke="rgba(0,75,141,0.75)" stroke-width="1"/>
+      <text x="296" y="140" text-anchor="middle"
+            fill="white" font-size="15" font-family="Segoe UI,sans-serif" font-weight="700">
+        ← links   ·   Hörsaal 1
+      </text>
+
+      <!-- ── MITTE: Hörsaal 2 ── -->
+      <!-- kurze Linie gerade runter -->
+      <line x1="896" y1="89" x2="896" y2="106"
+            stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <polygon points="884,106 896,122 908,106" fill="rgba(255,255,255,0.35)"/>
+      <!-- Beschriftung -->
+      <rect x="720" y="122" width="352" height="26" rx="8"
+            fill="rgba(0,75,141,0.42)" stroke="rgba(0,75,141,0.75)" stroke-width="1"/>
+      <text x="896" y="140" text-anchor="middle"
+            fill="white" font-size="15" font-family="Segoe UI,sans-serif" font-weight="700">
+        ↑ geradeaus   ·   Hörsaal 2
+      </text>
+
+      <!-- ── RECHTS: Hörsaal 3 ── -->
+      <!-- horizontale Linie rechts -->
+      <line x1="901" y1="84" x2="1496" y2="84"
+            stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <!-- vertikale Linie runter -->
+      <line x1="1496" y1="84" x2="1496" y2="106"
+            stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <polygon points="1484,106 1496,122 1508,106" fill="rgba(255,255,255,0.35)"/>
+      <!-- Beschriftung -->
+      <rect x="1320" y="122" width="352" height="26" rx="8"
+            fill="rgba(0,75,141,0.42)" stroke="rgba(0,75,141,0.75)" stroke-width="1"/>
+      <text x="1496" y="140" text-anchor="middle"
+            fill="white" font-size="15" font-family="Segoe UI,sans-serif" font-weight="700">
+        rechts →   ·   Hörsaal 3
+      </text>
+
+    </svg>
+  </div>
+
+</div><!-- end .layout -->
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   RAUMDATEN — dieser Block wird durch PowerShell (Write-EmpfangHtml.ps1)
+   bei jedem Sync-Lauf automatisch neu generiert.
+   ═══════════════════════════════════════════════════════════════════ */
+const ROOMS = [
+  {
+    id:    "hs1",
+    name:  "Hörsaal 1",
+    floor: "2. OG · links",
+    current: {
+      title: "Bilanzbuchhalter IHK – Abendlehrgang",
+      time:  "09:00 – 17:00 Uhr",
+      busy:  true
+    },
+    next: {
+      title: "Steuerberater Lehrgang – Modul 3",
+      time:  "Morgen, 09:00 – 17:00 Uhr",
+      busy:  false
+    }
+  },
+  {
+    id:    "hs2",
+    name:  "Hörsaal 2",
+    floor: "2. OG · geradeaus",
+    current: null,
+    next: {
+      title: "IFRS-Grundlagen kompakt",
+      time:  "Heute, 14:00 – 18:00 Uhr",
+      busy:  false
+    }
+  },
+  {
+    id:    "hs3",
+    name:  "Hörsaal 3",
+    floor: "2. OG · rechts",
+    current: {
+      title: "Lohn- und Gehaltsbuchhalter – Modul 2",
+      time:  "09:00 – 13:00 Uhr",
+      busy:  true
+    },
+    next: {
+      title: "Keine weiteren Termine heute",
+      time:  "",
+      busy:  false
+    }
+  }
+];
+
+/* ── Status ──────────────────────────────────────────────────────── */
+function status(room) {
+  if (room.current?.busy) return "busy";
+  const nt = room.next?.time ?? "";
+  if (!room.current && nt.toLowerCase().includes("heute")) return "soon";
+  return "free";
+}
+
+const LABELS = { busy: "Belegt", free: "Frei", soon: "Bald belegt" };
+
+/* ── Render ──────────────────────────────────────────────────────── */
+function render() {
+  document.getElementById("js-rooms").innerHTML = ROOMS.map(r => {
+    const s = status(r);
+
+    const cur = r.current
+      ? `<div class="slot-label">Aktuell</div>
+         <div class="slot-title">${r.current.title}</div>
+         <div class="slot-time">${r.current.time}</div>`
+      : `<div class="slot-label">Aktuell</div>
+         <div class="slot-empty">Kein laufender Termin</div>`;
+
+    const nxt = r.next
+      ? `<div class="slot-label">Nächster Termin</div>
+         <div class="slot-title">${r.next.title}</div>
+         ${r.next.time ? `<div class="slot-time">${r.next.time}</div>` : ""}`
+      : `<div class="slot-label">Nächster Termin</div>
+         <div class="slot-empty">Keine weiteren Termine</div>`;
+
+    return `
+    <div class="card ${s}">
+      <div class="card-header">
+        <div>
+          <div class="room-name">${r.name}</div>
+          <div class="room-floor">${r.floor}</div>
+        </div>
+        <div class="badge ${s}">
+          <span class="badge-dot"></span>${LABELS[s]}
+        </div>
+      </div>
+      <div class="slot">${cur}</div>
+      <div class="divider"></div>
+      <div class="slot">${nxt}</div>
+    </div>`;
+  }).join("");
+}
+
+/* ── Uhr ─────────────────────────────────────────────────────────── */
+const DAYS   = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+const MONTHS = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+
+function tick() {
+  const n = new Date();
+  document.getElementById("js-time").textContent =
+    n.getHours().toString().padStart(2,"0") + ":" +
+    n.getMinutes().toString().padStart(2,"0");
+  document.getElementById("js-date").textContent =
+    `${DAYS[n.getDay()]}, ${n.getDate()}. ${MONTHS[n.getMonth()]} ${n.getFullYear()}`;
+}
+
+render();
+tick();
+setInterval(tick, 10000);
+</script>
+</body>
+</html>
